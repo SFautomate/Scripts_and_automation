@@ -21,9 +21,6 @@ echo.
 echo Please do not close this window while it is running.
 echo This can take 10 minutes or longer.
 echo.
-pause
-
-cls
 echo ==================================================
 echo STEP 1 OF 2: RUNNING DISM REPAIR
 echo ==================================================
@@ -41,9 +38,6 @@ echo.
 echo Review the messages above. "The operation completed successfully"
 echo means DISM finished normally.
 echo.
-pause
-
-cls
 echo ==================================================
 echo STEP 2 OF 2: RUNNING SYSTEM FILE CHECKER
 echo ==================================================
