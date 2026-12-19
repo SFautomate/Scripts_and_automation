@@ -11,7 +11,7 @@ color 0A
 net session >nul 2>&1
 if %errorlevel% neq 0 (
     echo.
-    echo   [!] Admin rights needed - relaunching with UAC prompt...
+    echo   [!] Requesting administrator rights...
     powershell -NoProfile -Command "Start-Process '%~f0' -Verb RunAs"
     exit /b
 )
@@ -22,8 +22,8 @@ echo   ===============================================================
 echo    *#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*
 echo    #@                                                         @#
 echo    #@       @CoNNeC   S F A U T O M A T E   @CoNNeC           @#
-echo    #@       ---- One-Click Windows Repair Tool ----           @#
-echo    #@                                                         @#
+echo    #@           ---- Windows Repair Tool ----                 @#
+echo    #@                                                    v1.1 @#
 echo    *#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*
 echo   ===============================================================
 
