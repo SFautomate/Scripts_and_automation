@@ -1,6 +1,7 @@
 @echo off
 rem stop the console from echoing every command before running it (command prompt only)
-title add admin tool
+title @SFautomate add admin
+
 
 rem Try to run "net session".
 rem It succeeds only when the script has administrator rights.
