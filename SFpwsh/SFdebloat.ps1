@@ -3,7 +3,7 @@
 
 # ================================================================
 #   @CoNNeC SFautomate @CoNNeC  -  Windows debloat Tool   v1.0
-#   Main script. The target lists live in SFautomate.config.psd1.
+#   Main script. The target lists live in SFdebloat.config.psd1.
 # ================================================================
 
 <#
@@ -29,10 +29,10 @@
     Dry-run. Shows and logs what would happen without changing anything.
 
 .EXAMPLE
-    .\SFautomate.ps1 -WhatIf
+    .\SFdebloat.ps1 -WhatIf
 
 .EXAMPLE
-    .\SFautomate.ps1 -Module Applications
+    .\SFdebloat.ps1 -Module Applications
 
 .NOTES
     Exit codes: 0 = no failures
@@ -57,7 +57,7 @@ $Script:ToolVersion  = '1.0'
 $Script:IsDryRun     = [bool]$WhatIfPreference
 $Script:StartTime    = Get-Date
 $Script:IdentityName = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
-$Script:LogPath      = Join-Path $PSScriptRoot ('SFautomate_{0:yyyyMMdd_HHmmss}_{1}.csv' -f $Script:StartTime, $PID)
+$Script:LogPath      = Join-Path $PSScriptRoot ('SFdebloat_{0:yyyyMMdd_HHmmss}_{1}.csv' -f $Script:StartTime, $PID)
 $Script:Results      = New-Object 'System.Collections.Generic.List[object]'
 $Script:CurrentStep  = 0
 $Script:TotalSteps   = 0
@@ -331,7 +331,7 @@ function Assert-ConfigurationSection {
 
 function Import-Configuration {
     # Loads the target lists (data only, no code) and validates them.
-    $configurationPath = Join-Path $PSScriptRoot 'SFautomate.config.psd1'
+    $configurationPath = Join-Path $PSScriptRoot 'SFdebloat.config.psd1'
     $configuration = Import-PowerShellDataFile -LiteralPath $configurationPath
 
     foreach ($key in @('ProtectedPackageNames', 'ProtectedPackagePrefixes')) {
